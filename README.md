@@ -8,8 +8,8 @@ Drop it into ChatGPT, Claude, Gemini, Cursor, or any agent that reads markdown a
 
 This bot is modeled on a workflow that:
 
-1. **Interviews you** to build your job-search profile (target roles, skills, locations, salary floor, dealbreakers).
-2. **Interviews you again** to capture your writing voice (based on "your voice is a text file, taste is what you reject").
+1. **Builds your job-search profile** from a short interview, or from a file you already have. If you upload one, it only asks about gaps (target roles, skills, locations, salary floor, dealbreakers).
+2. **Captures your writing voice** the same way: upload an existing voice profile or writing-style file, or sit through the interview (based on "your voice is a text file, taste is what you reject").
 3. **Finds real postings** from LinkedIn, company careers pages, Greenhouse, Lever, and Ashby boards.
 4. **Tailors your resume** per posting, ATS-friendly, with keyword coverage checks.
 5. **Writes short cover notes** in your voice, never generic.
@@ -33,7 +33,7 @@ The bot never submits anything, never invents resume facts, never fakes postings
    - `prompts/anti-ai-writing.md`
    - All files in `workflows/`
    - All files in `templates/`
-4. Start a conversation. The bot will begin the onboarding interview.
+4. Start a conversation. The bot will start onboarding, and will ask if you already have a job-search or voice profile you can upload.
 
 **Claude (Project)**
 
@@ -45,20 +45,20 @@ The bot never submits anything, never invents resume facts, never fakes postings
    - `prompts/anti-ai-writing.md`
    - All files in `workflows/`
    - All files in `templates/`
-4. Start a conversation. The onboarding interview begins automatically.
+4. Start a conversation. Onboarding begins automatically, and the bot will ask if you already have a job-search or voice profile you can upload.
 
 **Gemini (Gem)**
 
 1. Create a new Gem.
 2. Paste the contents of `prompts/system-prompt.md` into the Gem instructions.
 3. Upload all files from `prompts/`, `workflows/`, and `templates/` as knowledge files.
-4. Start chatting. The bot will interview you first.
+4. Start chatting. The bot will start onboarding first, and will ask if you already have a job-search or voice profile you can upload.
 
 **Cursor or Claude in Code**
 
 1. Open this repository in Cursor or use Claude with the codebase loaded.
 2. Reference the `prompts/system-prompt.md` file in your first message:
-   - "I want to use the job-hunter-bot. Start with the onboarding interview from `prompts/onboarding-interview.md`."
+   - "I want to use the job-hunter-bot. Start with onboarding from `prompts/onboarding-interview.md`. Ask first if I already have a job-search or voice profile I can upload."
 3. The bot reads the files directly and runs the workflow.
 
 **Any other agent**
@@ -69,9 +69,9 @@ The bot never submits anything, never invents resume facts, never fakes postings
 
 ### How onboarding works
 
-On first use, the bot runs two interviews before any job search:
+On first use, the bot builds two profiles before any job search. For each one, it asks first whether you already have a file you can upload or paste. If you do, it uses that file and only asks about real gaps. If you don't, it runs the interview.
 
-1. **Job-search profile interview** (10 questions, one at a time):
+1. **Job-search profile** (upload an existing one, or 10 questions, one at a time):
    - Target titles and seniority
    - Core skills and strengths
    - Preferred industries
@@ -82,9 +82,11 @@ On first use, the bot runs two interviews before any job search:
    - Your LinkedIn profile URL
    - Your current resume (upload or paste)
 
+   If you already have a job-search profile from a previous run of this bot, or from another tool, upload or paste it. The bot saves it as `profile/job-search-profile.md`, or maps it into the template's structure, keeping your content as written. It then asks only the follow-up questions needed to fill real gaps.
+
    Output: `profile/job-search-profile.md`
 
-2. **Voice-profile interview** (100 questions across 7 categories):
+2. **Voice profile** (upload an existing one, or 100 questions across 7 categories):
    - Beliefs and contrarian takes
    - Writing mechanics (how you open, close, structure sentences)
    - Aesthetic crimes (what makes you cringe)
@@ -93,11 +95,13 @@ On first use, the bot runs two interviews before any job search:
    - Hard nos (topics or approaches you'd never take)
    - Red flags (what makes you distrust content)
 
-   This interview is based on the article ["I am just a text file"](https://ruben.substack.com/p/i-am-just-a-text-file) by Ruben Hassid. The idea: your voice is a collection of patterns and boundaries. Taste is what you reject. The bot captures that so every cover note sounds like you, not a generic AI.
+   Before the interview, the bot asks if you already have a voice profile or writing-style file. Examples include one made from Ruben Hassid's ["I am just a text file"](https://ruben.substack.com/p/i-am-just-a-text-file) method, a file from another AI tool, or a brand voice doc. If you upload one, the bot saves it as `profile/voice-profile.md`, or maps it into the template's structure, keeping your content as written. It checks the file against the template and asks only the follow-up questions needed to fill real gaps. It skips the interview entirely when the upload is complete enough.
+
+   If you don't have one, the interview is based on the article ["I am just a text file"](https://ruben.substack.com/p/i-am-just-a-text-file) by Ruben Hassid. The idea: your voice is a collection of patterns and boundaries. Taste is what you reject. The bot captures that so every cover note sounds like you, not a generic AI.
 
    Output: `profile/voice-profile.md`
 
-Both interviews are conversational, one question at a time. Answer honestly. The bot will push back on vague answers ("What does 'good culture' mean to you? Give an example.").
+Interviews are conversational, one question at a time. If you uploaded a file, you only answer the gap questions. Answer honestly. The bot will push back on vague answers ("What does 'good culture' mean to you? Give an example.").
 
 Once both profiles are complete, the bot starts finding jobs.
 
@@ -180,11 +184,11 @@ Optional and playful. Drafts a short, gracious reply to rejection emails. Keeps 
 
 **Job-search profile** (`templates/job-search-profile-template.md`)
 
-A structured markdown template for the user's target roles, skills, location preferences, salary floor, and dealbreakers. Filled by the onboarding interview.
+A structured markdown template for the user's target roles, skills, location preferences, salary floor, and dealbreakers. Filled by the onboarding interview, or by an uploaded file plus any gap questions.
 
 **Voice profile** (`templates/voice-profile-template.md`)
 
-A structured markdown template capturing the user's writing voice across 7 categories (beliefs, mechanics, aesthetic crimes, personality, structure, hard nos, red flags). Filled by the voice interview.
+A structured markdown template capturing the user's writing voice across 7 categories (beliefs, mechanics, aesthetic crimes, personality, structure, hard nos, red flags). Filled by the voice interview, or by an uploaded voice profile or writing-style file plus any gap questions.
 
 **Tracker** (`templates/tracker.md`)
 

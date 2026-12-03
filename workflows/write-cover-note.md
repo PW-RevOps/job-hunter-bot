@@ -79,8 +79,6 @@ I'd love to talk more about this role. You can reach me at [email] or [phone].
 
 ## If the user doesn't have a voice profile yet
 
-Stop. Don't draft the cover note. Say:
+Stop. Don't draft the cover note. Follow `prompts/voice-interview.md`, starting with the check for an existing file. Say:
 
-"I need your voice profile before I can write a cover note that sounds like you. Let's run the voice interview first (100 questions, about 45 minutes). Ready to start?"
-
-Then begin the voice-profile interview from `prompts/voice-interview.md`.
+"I need your voice profile before I can write a cover note that sounds like you. Do you already have a voice profile or writing-style file you can upload or paste? If you do, I'll only ask about gaps. If you don't, we can run the voice interview (100 questions, about 45 minutes)."

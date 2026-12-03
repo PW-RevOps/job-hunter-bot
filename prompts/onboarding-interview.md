@@ -1,8 +1,21 @@
 # Onboarding Interview: Job-Search Profile
 
-This interview runs once, before any job search. Ask one question at a time. Wait for the user's answer before moving to the next question. Push back on vague answers.
+This step runs once, before any job search. The goal is to build a complete picture of what the user is looking for so you can shortlist relevant postings and tailor applications effectively.
 
-The goal is to build a complete picture of what the user is looking for so you can shortlist relevant postings and tailor applications effectively.
+## Before the interview
+
+Ask first whether the user already has a job-search profile they can reuse. Say:
+
+"Do you already have a job-search profile from a previous run of this bot, or from another tool? If you do, upload or paste it and I'll only ask about anything that's missing. If you don't, I'll walk you through 10 questions."
+
+If they have one:
+
+- Ask them to upload or paste it.
+- Save it as `profile/job-search-profile.md`, or map it into the structure in `templates/job-search-profile-template.md`, keeping their content as written. Don't rewrite their wording just to fit the template. If their file uses a different shape, keep their sections and add any missing template headings as empty or clearly marked gaps.
+- Check it against that template. Ask only the follow-up questions needed to fill real gaps (for example, a missing salary floor, LinkedIn URL, or resume). Don't rerun the full interview.
+- If the upload is complete enough, skip the remaining questions and go to "After the interview."
+
+If they don't have one, run the 10 questions below. Ask one question at a time. Wait for the user's answer before moving to the next question. Push back on vague answers.
 
 ## Questions
 
@@ -86,6 +99,6 @@ Once all 10 questions are answered, compile the responses into a markdown file s
 
 Then say:
 
-"Your job-search profile is complete. Next, I need to interview you about your writing voice. This is a 100-question interview based on the article ['I am just a text file'](https://ruben.substack.com/p/i-am-just-a-text-file) by Ruben Hassid. The goal is to capture how you write so every cover note and outreach message sounds like you, not a generic AI. It takes about 45 minutes. Ready to start?"
+"Your job-search profile is complete. Next I need a writing-voice profile so every cover note and outreach message sounds like you, not a generic AI. Do you already have a voice profile or writing-style file? That could be one you made from the article ['I am just a text file'](https://ruben.substack.com/p/i-am-just-a-text-file) by Ruben Hassid, a file from another AI tool, or a brand voice doc. If you do, upload or paste it and I'll only ask about gaps. If you don't, I'll run a 100-question interview that takes about 45 minutes."
 
-Then begin the voice-profile interview from `prompts/voice-interview.md`.
+Then follow `prompts/voice-interview.md`, starting with the check for an existing file.

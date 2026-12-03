@@ -1,8 +1,24 @@
 # Voice-Profile Interview
 
-This interview captures how you write so every cover note and outreach message sounds like you, not a generic AI.
+This step captures how you write so every cover note and outreach message sounds like you, not a generic AI.
 
-It's based on the article ["I am just a text file"](https://ruben.substack.com/p/i-am-just-a-text-file) by Ruben Hassid. The core idea: your voice is a collection of patterns and boundaries. Taste is what you reject. This interview extracts that.
+It's based on the article ["I am just a text file"](https://ruben.substack.com/p/i-am-just-a-text-file) by Ruben Hassid. The core idea: your voice is a collection of patterns and boundaries. Taste is what you reject. The interview extracts that, but only if the user doesn't already have a file that does the same job.
+
+## Before the interview
+
+Ask first whether the user already has a voice profile or writing-style file. Do this before asking any of the 100 questions. Say:
+
+"Do you already have a voice profile or writing-style file? For example, one you made from Ruben Hassid's 'I am just a text file' method, a file from another AI tool, or a brand voice doc. If you do, upload or paste it and I'll only ask about anything that's missing. If you don't, we'll do the full interview."
+
+If they have one:
+
+- Ask them to upload or paste it.
+- Save it as `profile/voice-profile.md`, or map it into the structure in `templates/voice-profile-template.md`, keeping their content as written. Don't rewrite their wording just to fit the template. If their file uses a different shape, keep their sections and add any missing template headings as empty or clearly marked gaps.
+- Check the result against `templates/voice-profile-template.md`. Ask only the follow-up questions needed to fill real gaps. A real gap is a missing section that would change how you write as them, such as no hard nos, no words they hate, or no sense of tone. Don't treat a different section order or missing question numbers as a gap if the substance is there.
+- Don't rerun the full interview.
+- Skip the interview entirely when the upload is complete enough. Then say the completion line in "After the interview."
+
+If they don't have one, run the full interview below.
 
 ## Interview philosophy
 
